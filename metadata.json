@@ -1,0 +1,6 @@
+{
+  "name": "Ilham Maulana Portfolio",
+  "description": "Portofolio Profesional Ilham Maulana - Administrasi, Operasional, Pelayanan Pelanggan, Data Science, dan Generative AI",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
