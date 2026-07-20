@@ -4,19 +4,58 @@ import { initialProfile, initialProjects, initialExperiences, initialSkills, ini
 
 // Retrieve environment variables
 const env = (import.meta as any).env || {};
-const supabaseUrl = env.VITE_SUPABASE_URL || "";
-const supabaseAnonKey = env.VITE_SUPABASE_ANON_KEY || "";
+const supabaseUrl = (env.VITE_SUPABASE_URL || "").trim();
+const supabaseAnonKey = (env.VITE_SUPABASE_ANON_KEY || "").trim();
 
-// Check if credentials are properly configured
-export const isSupabaseConfigured = 
-  supabaseUrl.trim() !== "" && 
-  supabaseAnonKey.trim() !== "" && 
-  !supabaseUrl.includes("YOUR_SUPABASE");
+// Check if credentials are properly configured and are valid URLs
+const checkSupabaseConfigured = (): boolean => {
+  if (!supabaseUrl || !supabaseAnonKey) return false;
+  
+  const urlLower = supabaseUrl.toLowerCase();
+  const keyLower = supabaseAnonKey.toLowerCase();
+  
+  if (
+    urlLower === "" || 
+    keyLower === "" ||
+    urlLower.includes("your_supabase") || 
+    urlLower.includes("your-supabase") || 
+    urlLower.includes("placeholder") ||
+    urlLower.includes("your-project-url")
+  ) {
+    return false;
+  }
+  
+  if (
+    keyLower.includes("your_supabase") || 
+    keyLower.includes("your-supabase") || 
+    keyLower.includes("placeholder") || 
+    keyLower.includes("your_anon") ||
+    keyLower.includes("your-anon-key")
+  ) {
+    return false;
+  }
+  
+  if (!supabaseUrl.startsWith("http://") && !supabaseUrl.startsWith("https://")) {
+    return false;
+  }
+  
+  return true;
+};
+
+export let isSupabaseConfigured = checkSupabaseConfigured();
 
 // Initialize real Supabase client only if configured
-export const supabase = isSupabaseConfigured 
-  ? createClient(supabaseUrl, supabaseAnonKey)
-  : null;
+let supabaseClient = null;
+if (isSupabaseConfigured) {
+  try {
+    supabaseClient = createClient(supabaseUrl, supabaseAnonKey);
+  } catch (err) {
+    console.error("Gagal menginisialisasi Supabase client:", err);
+    isSupabaseConfigured = false;
+  }
+}
+
+export const supabase = supabaseClient;
 
 // ==========================================
 // PORTFOLIO DATA SERVICE (HYBRID MODE)

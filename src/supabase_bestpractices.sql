@@ -85,6 +85,17 @@ CREATE TABLE IF NOT EXISTS public.certifications (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
+-- Tabel Pendidikan (Educations)
+CREATE TABLE IF NOT EXISTS public.educations (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    institution VARCHAR(255) NOT NULL,
+    degree VARCHAR(255) NOT NULL,
+    field_of_study VARCHAR(255) NOT NULL,
+    period VARCHAR(100) NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
 
 -- ==========================================
 -- B. INDEKS UNTUK OPTIMASI PERFORMA
@@ -96,6 +107,7 @@ CREATE INDEX IF NOT EXISTS idx_experiences_created_at ON public.experiences(crea
 CREATE INDEX IF NOT EXISTS idx_skills_category ON public.skills(category);
 CREATE INDEX IF NOT EXISTS idx_messages_created_at ON public.messages(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_certifications_created_at ON public.certifications(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_educations_created_at ON public.educations(created_at DESC);
 
 
 -- ==========================================
@@ -109,6 +121,7 @@ ALTER TABLE public.experiences ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.skills ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.certifications ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.educations ENABLE ROW LEVEL SECURITY;
 
 -- 1. Kebijakan Tabel Profil
 -- Semua orang dapat membaca profil
@@ -189,6 +202,20 @@ USING (true);
 -- Hanya pengguna terautentikasi yang bisa mengelola sertifikasi
 CREATE POLICY "Allow authenticated users to manage certifications" 
 ON public.certifications FOR ALL 
+TO authenticated 
+USING (true) 
+WITH CHECK (true);
+
+
+-- 7. Kebijakan Tabel Pendidikan (Educations)
+-- Semua orang dapat membaca pendidikan
+CREATE POLICY "Allow public read access to educations" 
+ON public.educations FOR SELECT 
+USING (true);
+
+-- Hanya pengguna terautentikasi yang bisa mengelola pendidikan
+CREATE POLICY "Allow authenticated users to manage educations" 
+ON public.educations FOR ALL 
 TO authenticated 
 USING (true) 
 WITH CHECK (true);
@@ -364,5 +391,11 @@ VALUES
 ('c1c1c1c1-1111-1111-1111-111111111111', 'Google Advanced Data Analytics Professional Certificate', 'Coursera / Google', 'Maret 2025', 'GADA-123456', 'https://coursera.org/verify/google-data-analytics'),
 ('c2c2c2c2-2222-2222-2222-222222222222', 'Generative AI Fundamentals', 'Google Cloud', 'Oktober 2025', 'GCAI-789012', 'https://cloud.google.com/training'),
 ('c3c3c3c3-3333-3333-3333-333333333333', 'Operations Management Foundations', 'LinkedIn Learning', 'Agustus 2024', NULL, NULL)
+ON CONFLICT (id) DO NOTHING;
+
+-- 6. Seed Pendidikan (Educations)
+INSERT INTO public.educations (id, institution, degree, field_of_study, period, description)
+VALUES
+('d1d1d1d1-1111-1111-1111-111111111111', 'Universitas Indonesia', 'Sarjana Administrasi Bisnis (S.A.B.)', 'Administrasi Bisnis & Manajemen Operasional', '2018 - 2022', 'Lulus dengan predikat Sangat Memuaskan (IPK 3.75). Aktif dalam organisasi kemahasiswaan bidang Manajemen Operasional dan Himpunan Mahasiswa Administrasi.')
 ON CONFLICT (id) DO NOTHING;
 

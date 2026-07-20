@@ -116,23 +116,23 @@ export default function HeroSection({
             transition={{ duration: 0.6, delay: 0.2 }}
             className="lg:col-span-5 flex justify-center"
           >
-            <div className="relative w-full max-w-md">
+            <div className="relative w-full max-w-sm">
               {/* Outer decorative ring */}
               <div className="absolute inset-0 bg-gradient-to-tr from-corporate-500 to-blue-400 rounded-3xl rotate-6 blur-md opacity-25"></div>
               
-              <div className="relative bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left space-y-4 sm:space-y-0 sm:space-x-5">
+              <div className="relative bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left space-y-3 sm:space-y-0 sm:space-x-4">
                   <img
                     src={profile.avatar_url}
                     alt={profile.name}
                     referrerPolicy="no-referrer"
-                    className="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl object-cover border-3 border-corporate-100 shadow-md transform hover:scale-105 transition-transform duration-300"
+                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-corporate-100 shadow-md transform hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="space-y-2 flex flex-col justify-center h-full">
-                    <h3 className="font-display font-bold text-2xl text-slate-900 leading-tight">{profile.name}</h3>
-                    <p className="text-sm text-corporate-600 font-medium">Ops & AI Specialist</p>
-                    <div className="pt-1">
-                      <span className="inline-block px-2.5 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full border border-emerald-100">
+                  <div className="space-y-1.5 flex flex-col justify-center h-full">
+                    <h3 className="font-display font-bold text-xl text-slate-900 leading-tight">{profile.name}</h3>
+                    <p className="text-xs text-corporate-600 font-medium">Ops & AI Specialist</p>
+                    <div className="pt-0.5">
+                      <span className="inline-block px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[9px] font-bold rounded-full border border-emerald-100">
                         ● Open to Projects
                       </span>
                     </div>
@@ -141,34 +141,34 @@ export default function HeroSection({
 
                 <div className="h-px bg-slate-100"></div>
 
-                <div className="space-y-3">
-                  <div className="flex items-start space-x-3 text-sm">
-                    <div className="p-1.5 bg-blue-50 text-blue-600 rounded-md mt-0.5">
-                      <Award className="h-4 w-4" />
+                <div className="space-y-3.5">
+                  <div className="flex items-start space-x-2.5 text-xs">
+                    <div className="p-1.5 bg-blue-50 text-blue-600 rounded-md mt-0.5 shrink-0">
+                      <Award className="h-3.5 w-3.5" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-800 text-xs">Administrasi & Operasional</h4>
-                      <p className="text-slate-500 text-xs mt-0.5">Ahli dalam manajemen SOP, optimalisasi administrasi logistik, dan relasi akun.</p>
+                      <p className="text-slate-500 text-[11px] mt-0.5 leading-relaxed">Ahli dalam manajemen SOP, optimalisasi administrasi logistik, dan relasi akun.</p>
                     </div>
                   </div>
 
-                  <div className="flex items-start space-x-3 text-sm">
-                    <div className="p-1.5 bg-amber-50 text-amber-600 rounded-md mt-0.5">
-                      <Database className="h-4 w-4" />
+                  <div className="flex items-start space-x-2.5 text-xs">
+                    <div className="p-1.5 bg-amber-50 text-amber-600 rounded-md mt-0.5 shrink-0">
+                      <Database className="h-3.5 w-3.5" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-800 text-xs">Basic Data Science</h4>
-                      <p className="text-slate-500 text-xs mt-0.5">Menganalisis matriks operasional menggunakan Python Pandas dan kueri SQL PostgreSQL.</p>
+                      <p className="text-slate-500 text-[11px] mt-0.5 leading-relaxed">Menganalisis matriks operasional menggunakan Python Pandas dan kueri SQL PostgreSQL.</p>
                     </div>
                   </div>
 
-                  <div className="flex items-start space-x-3 text-sm">
-                    <div className="p-1.5 bg-purple-50 text-purple-600 rounded-md mt-0.5">
-                      <BrainCircuit className="h-4 w-4" />
+                  <div className="flex items-start space-x-2.5 text-xs">
+                    <div className="p-1.5 bg-purple-50 text-purple-600 rounded-md mt-0.5 shrink-0">
+                      <BrainCircuit className="h-3.5 w-3.5" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-slate-800 text-xs">Generative AI Specialist</h4>
-                      <p className="text-slate-500 text-xs mt-0.5">Mengimplementasikan otomatisasi prompt cerdas dan Gemini API untuk mengefisienkan pelayanan.</p>
+                      <p className="text-slate-500 text-[11px] mt-0.5 leading-relaxed">Mengimplementasikan otomatisasi prompt cerdas dan Gemini API untuk mengefisienkan pelayanan.</p>
                     </div>
                   </div>
                 </div>

@@ -78,11 +78,23 @@ export default function Navbar({
             {isAdminLoggedIn && (
               <div className="flex items-center space-x-2">
                 <button
+                  id="nav-desktop-home"
+                  onClick={() => handleNavClick("home")}
+                  className={`flex items-center space-x-1.5 px-4 py-2 text-sm font-medium rounded-lg border transition-all cursor-pointer ${
+                    activeTab === "home"
+                      ? "bg-gradient-to-r from-corporate-600 to-corporate-800 text-white border-transparent shadow-md shadow-corporate-100/50 font-semibold"
+                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:text-slate-900"
+                  }`}
+                >
+                  <User className="h-4 w-4" />
+                  <span>Beranda</span>
+                </button>
+                <button
                   id="nav-desktop-dashboard"
                   onClick={() => handleNavClick("dashboard")}
-                  className={`px-4 py-2 text-sm font-medium rounded-lg border transition-all ${
+                  className={`px-4 py-2 text-sm font-medium rounded-lg border transition-all cursor-pointer ${
                     activeTab === "dashboard"
-                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold"
                       : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                   }`}
                 >
@@ -148,11 +160,23 @@ export default function Navbar({
           {isAdminLoggedIn && (
             <div className="px-4 py-2 space-y-2">
               <button
+                id="nav-mobile-home"
+                onClick={() => handleNavClick("home")}
+                className={`flex items-center justify-center space-x-2 w-full px-4 py-2.5 text-base font-medium rounded-lg border cursor-pointer transition-all ${
+                  activeTab === "home"
+                    ? "bg-gradient-to-r from-corporate-600 to-corporate-800 text-white border-transparent shadow-sm font-semibold"
+                    : "bg-white text-slate-700 border-slate-200"
+                }`}
+              >
+                <User className="h-5 w-5" />
+                <span>Beranda</span>
+              </button>
+              <button
                 id="nav-mobile-dashboard"
                 onClick={() => handleNavClick("dashboard")}
-                className={`w-full text-center px-4 py-2.5 text-base font-medium rounded-lg border ${
+                className={`w-full text-center px-4 py-2.5 text-base font-medium rounded-lg border cursor-pointer ${
                   activeTab === "dashboard"
-                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold"
                     : "bg-white text-slate-700 border-slate-200"
                 }`}
               >
